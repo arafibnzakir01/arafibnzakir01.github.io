@@ -1,106 +1,1050 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Araf Ibn Zakir | Portfolio</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #f4f7f6; color: #333; line-height: 1.6; }
-        header { background: linear-gradient(135deg, #1e3c72, #2a5298); color: #fff; text-align: center; padding: 60px 20px; }
-        header h1 { font-size: 2.5rem; margin-bottom: 10px; }
-        header p { font-size: 1.1rem; opacity: 0.9; max-width: 600px; margin: 0 auto 20px; }
-        .btn { display: inline-block; background: #ff9800; color: #fff; padding: 10px 22px; text-decoration: none; border-radius: 5px; font-weight: bold; transition: 0.3s; }
-        .btn:hover { background: #e68900; }
-        .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
-        section { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-        h2 { color: #1e3c72; border-bottom: 2px solid #1e3c72; padding-bottom: 8px; margin-bottom: 20px; font-size: 1.5rem; }
-        .skills-grid { display: flex; flex-wrap: wrap; gap: 10px; }
-        .skill-tag { background: #e3f2fd; color: #1565c0; padding: 8px 15px; border-radius: 20px; font-weight: 600; font-size: 0.9rem; }
-        .card { border-left: 4px solid #2a5298; padding-left: 15px; margin-bottom: 18px; }
-        .card h3 { font-size: 1.15rem; color: #222; }
-        .card span { font-size: 0.85rem; color: #666; display: block; margin-bottom: 5px; }
-        footer { text-align: center; padding: 20px; background: #1e3c72; color: #fff; margin-top: 40px; font-size: 0.9rem; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Araf Ibn Zakir | Business & Data Analytics Portfolio</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- FontAwesome Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-navy: #0f172a;
+      --bg-navy-soft: #1e293b;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-light: #e0f2fe;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --radius: 12px;
+      --transition: all 0.25s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, h4, .brand-logo {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation Bar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand-logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-cta {
+      background: var(--bg-navy);
+      color: #ffffff !important;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 600 !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent) !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 72px 0 64px;
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg-page) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-light);
+      color: var(--accent-hover);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text-primary);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .profile-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .avatar-placeholder {
+      width: 128px;
+      height: 128px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--bg-navy), var(--accent));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      font-weight: 800;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .profile-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .profile-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .social-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      transition: var(--transition);
+    }
+
+    .social-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-header {
+      margin-bottom: 40px;
+    }
+
+    .section-tag {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      max-width: 650px;
+    }
+
+    /* About & Highlights */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .highlight-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .highlight-box strong {
+      display: block;
+      font-size: 1.45rem;
+      color: var(--accent);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin-bottom: 4px;
+    }
+
+    .highlight-box span {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Skills Section */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .skill-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #bae6fd;
+    }
+
+    .skill-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: var(--accent-light);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+    }
+
+    .skill-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .skill-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* Projects Section */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .project-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--bg-navy);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+
+    .project-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-hover);
+      background: var(--accent-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .project-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .project-list {
+      list-style: none;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .project-list li {
+      padding-left: 18px;
+      position: relative;
+      margin-bottom: 6px;
+    }
+
+    .project-list li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .project-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .project-link:hover {
+      color: var(--accent-hover);
+    }
+
+    /* Education & Credentials */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .edu-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .edu-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .edu-meta {
+      font-size: 0.88rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .edu-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .contact-info-card {
+      background: var(--bg-navy);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 30px;
+    }
+
+    .contact-info-card h3 {
+      color: #ffffff;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-info-card p {
+      color: #cbd5e1;
+      font-size: 0.94rem;
+      margin-bottom: 24px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+
+    .contact-item i {
+      color: #38bdf8;
+      width: 18px;
+    }
+
+    .contact-form {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+      background: #ffffff;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+    }
+
+    .form-status {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #0f766e;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-navy);
+      color: #94a3b8;
+      padding: 28px 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        flex-direction: column;
+        padding: 20px 24px;
+        gap: 16px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .skills-grid,
+      .projects-grid,
+      .edu-grid,
+      .highlights-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <h1>Araf Ibn Zakir</h1>
-        <p>BBA (Management) Student | Aspiring Data Analyst | BNCC Cadet & Young Entrepreneur</p>
-        <a href="#contact" class="btn">Contact Me</a>
-    </header>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand-logo">
+        <span class="brand-dot"></span>
+        Araf Ibn Zakir
+      </a>
 
-    <div class="container">
-        <section id="about">
-            <h2>About Me</h2>
-            <p>I am a second-year BBA Honours student in Management at Charfasson Govt. College (National University) and currently pursuing a Diploma in ICT focused on Data Analytics at the National Youth Development Institute. Combining business management knowledge with analytical tools like Advanced Excel, Power BI, and Python, I aim to solve real-world business problems. As an active BNCC Cadet (Sundarban Regiment), I bring strong discipline, leadership, and communication skills alongside hands-on entrepreneurial experience.</p>
-        </section>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
 
-        <section id="skills">
-            <h2>Core Skills</h2>
-            <div class="skills-grid">
-                <span class="skill-tag">Data Analytics</span>
-                <span class="skill-tag">Advanced Excel</span>
-                <span class="skill-tag">Power BI</span>
-                <span class="skill-tag">Python</span>
-                <span class="skill-tag">MS Word & PowerPoint</span>
-                <span class="skill-tag">Business Management</span>
-                <span class="skill-tag">Leadership & Teamwork</span>
-                <span class="skill-tag">Client Communication & Negotiation</span>
-            </div>
-        </section>
-
-        <section id="projects">
-            <h2>Projects & Initiatives</h2>
-            <div class="card">
-                <h3>Data Analytics & Visualization Dashboard</h3>
-                <span>Tools: Excel, Power BI, Python</span>
-                <p>Analyzed business datasets to uncover sales trends, customer behavior, and operational insights using interactive dashboards and automated spreadsheets.</p>
-            </div>
-            <div class="card">
-                <h3>Rural-to-Urban Agricultural Supply Chain Venture</h3>
-                <span>Role: Founder & Operations Lead</span>
-                <p>Developing a direct supply chain connecting agricultural producers in Charfasson, Bhola with wholesale markets in Dhaka, focusing on pricing analysis and cold-chain packaging.</p>
-            </div>
-            <div class="card">
-                <h3>Apparel Retail & Street Marketing Initiative</h3>
-                <span>Role: Co-Manager</span>
-                <p>Managed direct customer sales, inventory, and pricing strategy for a men's apparel retail operation in Mirpur, Dhaka.</p>
-            </div>
-        </section>
-
-        <section id="education">
-            <h2>Education & Training</h2>
-            <div class="card">
-                <h3>Diploma in ICT (Data Analytics Focused)</h3>
-                <span>National Youth Development Institute | Ongoing</span>
-            </div>
-            <div class="card">
-                <h3>BBA Honours in Management (2nd Year)</h3>
-                <span>Charfasson Govt. College, National University | Session: 2024–25</span>
-            </div>
-            <div class="card">
-                <h3>Higher Secondary Certificate (HSC) - Science</h3>
-                <span>Dularhat Adarsha College | GPA: 4.83 (2024)</span>
-            </div>
-            <div class="card">
-                <h3>Secondary School Certificate (SSC)</h3>
-                <span>Nilkamal Secondary School | GPA: 5.00 (2022)</span>
-            </div>
-        </section>
-
-        <section id="contact">
-            <h2>Contact Information</h2>
-            <p><strong>Location:</strong> Dhaka / Charfasson, Bhola, Bangladesh</p>
-            <p><strong>Email:</strong> irfanaraf80@gmail.com.com</p>
-            <p><strong>GitHub:</strong> github.com/arafibnzakir01</p>
-        </section>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact" class="nav-cta">Contact Me</a></li>
+      </ul>
     </div>
+  </nav>
 
-    <footer>
-        <p>&copy; 2026 Araf Ibn Zakir. All Rights Reserved.</p>
-    </footer>
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">
+          <i class="fa-solid fa-chart-line"></i>
+          Management Honours & Data Analytics
+        </div>
+        <h1>Araf Ibn Zakir</h1>
+        <p class="hero-subtitle">
+          Business Management student and aspiring Data Analyst focused on turning raw operational data,
+          market insights, and supply chain workflows into practical business decisions.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">
+            <i class="fa-solid fa-folder-open"></i> View Projects
+          </a>
+          <a href="#contact" class="btn btn-secondary">
+            <i class="fa-regular fa-paper-plane"></i> Hire / Collaborate
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span><i class="fa-solid fa-location-dot"></i> Dhaka & Bhola, Bangladesh</span>
+          <span><i class="fa-solid fa-shield-halved"></i> BNCC Cadet</span>
+        </div>
+      </div>
 
+      <aside class="profile-card">
+        <div class="avatar-placeholder">AZ</div>
+        <h3>Araf Ibn Zakir</h3>
+        <p>BBA (Management) • ICT & Data Analytics Diploma</p>
+        <div class="social-row">
+          <a href="https://github.com/arafibnzakir01" target="_blank" rel="noopener" class="social-btn" aria-label="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="mailto:irfanaraf80@gmail.com" class="social-btn" aria-label="Email">
+            <i class="fa-solid fa-envelope"></i>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container about-grid">
+      <div class="about-text">
+        <span class="section-tag">About Me</span>
+        <h2>Bridging Business Strategy & Data-Driven Execution</h2>
+        <p>
+          I am pursuing a Bachelor of Business Administration (BBA) in Management while building hands-on
+          analytical skills through a Data Analytics-focused Diploma in ICT. My goal is to work in roles
+          where structured problem-solving, operations coordination, and data reporting create measurable value.
+        </p>
+        <p>
+          Beyond academics, I have real-world experience in direct customer engagement, retail sales,
+          and researching regional supply chains—giving me a practical view of how businesses operate on the ground.
+        </p>
+      </div>
+
+      <div class="highlights-grid">
+        <div class="highlight-box">
+          <strong>BBA</strong>
+          <span>Management Honours Track</span>
+        </div>
+        <div class="highlight-box">
+          <strong>ICT</strong>
+          <span>Data Analytics Diploma</span>
+        </div>
+        <div class="highlight-box">
+          <strong>BNCC</strong>
+          <span>Discipline & Leadership</span>
+        </div>
+        <div class="highlight-box">
+          <strong>Hands-On</strong>
+          <span>Sales & Supply Research</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Core Competencies</span>
+        <h2>Tools & Capabilities</h2>
+        <p>A practical mix of data handling, productivity tools, and business communication.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon"><i class="fa-solid fa-table"></i></div>
+          <h3>Microsoft Excel</h3>
+          <p>Data cleaning, structured tables, formulas, summaries, and business reporting.</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon"><i class="fa-solid fa-chart-pie"></i></div>
+          <h3>Power BI & Visualization</h3>
+          <p>Building clean visual summaries and dashboards to highlight trends and performance.</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon"><i class="fa-brands fa-python"></i></div>
+          <h3>Python for Data</h3>
+          <p>Foundational scripting and data analysis workflows for structured datasets.</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon"><i class="fa-solid fa-file-word"></i></div>
+          <h3>Office & Documentation</h3>
+          <p>Professional reports and presentations using MS Word, PowerPoint, and Bangla/English typing.</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon"><i class="fa-solid fa-handshake"></i></div>
+          <h3>Sales & Client Outreach</h3>
+          <p>Direct customer interaction, product pitching, negotiation, and retail execution.</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon"><i class="fa-solid fa-truck-fast"></i></div>
+          <h3>Supply Chain & Operations</h3>
+          <p>Sourcing awareness, pricing comparisons, packaging planning, and workflow discipline.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Selected Work</span>
+        <h2>Projects & Initiatives</h2>
+        <p>Practical projects and ventures demonstrating analytical thinking and execution.</p>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-chart-column"></i></div>
+              <span class="project-tag">Data Analytics</span>
+            </div>
+            <h3>Business Data & Dashboard Analysis</h3>
+            <p>
+              Organized and analyzed structured business datasets to uncover patterns in sales,
+              performance, and operational priorities.
+            </p>
+            <ul class="project-list">
+              <li>Cleaned raw records and structured summary tables</li>
+              <li>Built visual charts in Excel / Power BI</li>
+              <li>Translated metrics into clear takeaways</li>
+            </ul>
+          </div>
+          <a href="https://github.com/arafibnzakir01" target="_blank" rel="noopener" class="project-link">
+            Explore on GitHub <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-seedling"></i></div>
+              <span class="project-tag">Supply Chain</span>
+            </div>
+            <h3>Rural-to-Urban Agri Sourcing Study</h3>
+            <p>
+              Researched sourcing regional agricultural and food items from Bhola for urban demand
+              in Dhaka, focusing on margins and freshness.
+            </p>
+            <ul class="project-list">
+              <li>Compared wholesale and urban market price gaps</li>
+              <li>Evaluated icing and thermocol box preservation</li>
+              <li>Mapped transport feasibility and cost factors</li>
+            </ul>
+          </div>
+          <a href="#contact" class="project-link">
+            Discuss Case Study <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-shirt"></i></div>
+              <span class="project-tag">Retail & Sales</span>
+            </div>
+            <h3>Streetwear & Apparel Retail Initiative</h3>
+            <p>
+              Hands-on apparel sales experience in Mirpur, Dhaka, pairing direct customer engagement
+              with product positioning and brand concepts.
+            </p>
+            <ul class="project-list">
+              <li>Handled daily face-to-face customer sales</li>
+              <li>Tested product appeal and price sensitivity</li>
+              <li>Developed streetwear brand concept & positioning</li>
+            </ul>
+          </div>
+          <a href="#contact" class="project-link">
+            Get in Touch <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education & Leadership -->
+  <section id="education">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Background</span>
+        <h2>Education & Leadership</h2>
+      </div>
+
+      <div class="edu-grid">
+        <div class="edu-card">
+          <h3>BBA (Honours) in Management</h3>
+          <div class="edu-meta">Char Fasson Govt. College • National University</div>
+          <p>Building a strong foundation in management principles, organizational behavior, and business environment.</p>
+        </div>
+
+        <div class="edu-card">
+          <h3>Diploma in ICT (Data Analytics Focus)</h3>
+          <div class="edu-meta">National Youth Development Institute</div>
+          <p>Developing practical skills in Excel, Power BI, Python fundamentals, and structured data analysis.</p>
+        </div>
+
+        <div class="edu-card">
+          <h3>HSC (Science) & SSC</h3>
+          <div class="edu-meta">Dularhat Adarsha College • Nilkomol Secondary School</div>
+          <p>Completed Higher Secondary (Science) in 2024 and Secondary School Certificate in 2022.</p>
+        </div>
+
+        <div class="edu-card">
+          <h3>BNCC Cadet</h3>
+          <div class="edu-meta">Sundarban Regiment • Char Fasson Govt. College Platoon</div>
+          <p>Trained in discipline, teamwork, structured drills, and leadership responsibility.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Contact</span>
+        <h2>Let’s Connect</h2>
+        <p>Open to entry-level roles, internships, analytics/operations tasks, and business collaborations.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info-card">
+          <h3>Contact Information</h3>
+          <p>Feel free to reach out directly via email or send a message using the form.</p>
+
+          <div class="contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <a href="mailto:irfanaraf80@gmail.com">irfanaraf80@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <i class="fa-brands fa-github"></i>
+            <a href="https://github.com/arafibnzakir01" target="_blank" rel="noopener">github.com/arafibnzakir01</a>
+          </div>
+          <div class="contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Dhaka & Bhola, Bangladesh</span>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-paper-plane"></i> Send Message
+          </button>
+          <p class="form-status" id="formStatus" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> Araf Ibn Zakir. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Close menu on link click (mobile)
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => navLinks.classList.remove('active'));
+    });
+
+    // Dynamic Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Contact Form Handler (opens mail client as fallback)
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+      window.location.href = `mailto:irfanaraf80@gmail.com?subject=${subject}&body=${body}`;
+
+      formStatus.textContent = 'Opening your email app to send the message...';
+      contactForm.reset();
+    });
+  </script>
 </body>
 </html>
